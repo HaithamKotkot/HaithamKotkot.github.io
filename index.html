@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haitham — Senior iOS Developer</title>
+  <meta name="description" content="Portfolio of Haitham, Senior iOS Developer. Native iPhone and iPad apps in Swift, SwiftUI, UIKit and Objective-C.">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-2: #11141b;
+      --card: #161a23;
+      --line: #252a36;
+      --text: #e8ebf2;
+      --muted: #9aa3b5;
+      --accent: #4c8dff;
+      --accent-2: #7cc4ff;
+      --radius: 18px;
+      --max: 1120px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+    .brand span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+    nav ul a { color: var(--muted); font-size: 15px; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 110px 0 90px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
+      background: radial-gradient(closest-side, rgba(76, 141, 255, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow { color: var(--accent-2); font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 {
+      font-family: var(--display); font-size: clamp(40px, 6vw, 68px); line-height: 1.05;
+      letter-spacing: -0.035em; margin: 14px 0 22px; max-width: 14ch;
+    }
+    .lead { font-size: 20px; color: var(--muted); max-width: 60ch; margin: 0 0 34px; }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line); color: var(--text); background: var(--card);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: #3a4152; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Sections */
+    section { padding: 90px 0; border-top: 1px solid var(--line); }
+    h2 { font-family: var(--display); font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.025em; margin: 10px 0 18px; line-height: 1.15; }
+    h3 { font-family: var(--display); font-size: 21px; letter-spacing: -0.01em; margin: 0 0 8px; }
+    p { margin: 0 0 16px; }
+    .muted { color: var(--muted); }
+
+    /* About / skills */
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); font-size: 14px; color: var(--text); }
+    .skill-group + .skill-group { margin-top: 26px; }
+    .skill-group h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+
+    /* Project */
+    .project-head { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 0; }
+    .meta div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .meta dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .meta dd { margin: 4px 0 0; font-weight: 600; }
+
+    /* iPad frame */
+    .ipad {
+      background: #1d2129; border-radius: 34px; padding: 16px;
+      box-shadow: 0 0 0 1px #2c3240, 0 40px 80px -20px rgba(0,0,0,.7), 0 0 120px -30px rgba(76,141,255,.35);
+      cursor: zoom-in;
+    }
+    .ipad img { border-radius: 20px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+
+    /* Features */
+    .features { display: grid; gap: 80px; margin-top: 70px; }
+    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .feature:nth-child(even) .feature-shot { order: 2; }
+    .feature-shot { max-width: 420px; justify-self: center; width: 100%; }
+    .feature .num { font-family: var(--display); color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 0.1em; }
+    .feature ul { padding-left: 18px; margin: 12px 0 0; color: var(--muted); }
+    .feature li { margin: 6px 0; }
+    .feature li strong { color: var(--text); font-weight: 600; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; margin-top: 34px; }
+    .gallery figure { margin: 0; }
+    .gallery img {
+      border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 3 / 4; object-fit: cover; width: 100%;
+      cursor: zoom-in; transition: transform .2s ease, border-color .2s ease;
+    }
+    .gallery img:hover { transform: translateY(-3px); border-color: #3a4152; }
+    .gallery figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+    /* Tech + highlights cards */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+    .card .icon {
+      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 16px;
+      background: rgba(76,141,255,.14); color: var(--accent-2); font-size: 20px;
+    }
+
+    .timeline { margin-top: 30px; border-left: 2px solid var(--line); padding-left: 26px; }
+    .timeline .step { position: relative; padding-bottom: 26px; }
+    .timeline .step::before {
+      content: ""; position: absolute; left: -34px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px rgba(76,141,255,.2);
+    }
+    .timeline .step p { color: var(--muted); margin: 0; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2 { margin-left: auto; margin-right: auto; max-width: 18ch; }
+    .contact .lead { margin-left: auto; margin-right: auto; }
+    .contact .btns { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+      background: rgba(5,6,9,.92); padding: 30px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 90vh; max-width: 92vw; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    .lightbox .cap { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 880px) {
+      nav ul { display: none; }
+      .about, .project-head, .feature { grid-template-columns: 1fr; gap: 36px; }
+      .feature:nth-child(even) .feature-shot { order: 0; }
+      .cards { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 70px 0 60px; }
+      section { padding: 64px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .gallery img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top">Haitham<span>.</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#tech">Engineering</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Senior iOS Developer</div>
+      <h1>I build iPhone and iPad apps that people rely on.</h1>
+      <p class="lead">
+        I design, build and maintain native iOS apps in Swift and Objective-C, from the first sketch through
+        App Store release and years of updates. I care about touch interactions that feel right, solid
+        architecture, and keeping older codebases healthy as iOS keeps changing.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>Native iOS, end to end.</h2>
+        <p class="muted">
+          I work across the whole life of an app: architecture, UI built for touch, offline storage, payments
+          and subscriptions, analytics, and shipping to the App Store. A lot of my work is on drawing and
+          canvas-style apps for iPad, where gestures, precision and performance matter most.
+        </p>
+        <p class="muted">
+          I also keep long-running apps current: moving them to newer iOS versions, replacing deprecated
+          SDKs, and fixing what breaks when Apple changes the rules, so apps keep working for their users.
+        </p>
+      </div>
+      <div>
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="chips"><span class="chip">Swift</span><span class="chip">Objective-C</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Frameworks</h4>
+          <div class="chips">
+            <span class="chip">UIKit</span><span class="chip">SwiftUI</span><span class="chip">Core Data</span>
+            <span class="chip">Core Graphics</span><span class="chip">StoreKit</span><span class="chip">PDFKit / CGPDF</span>
+            <span class="chip">AVFoundation</span><span class="chip">UserNotifications</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Tooling</h4>
+          <div class="chips">
+            <span class="chip">Xcode</span><span class="chip">CocoaPods</span><span class="chip">Swift Package Manager</span>
+            <span class="chip">Git</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow">Featured project</div>
+          <h2>iScale: floor plans at real scale on iPad</h2>
+          <p class="muted">
+            iScale turns any floor plan (a photo, a screenshot or a PDF) into a measurable, drawable plan
+            at real-world scale. Set the scale once against a known length, and every measurement, room and
+            piece of furniture on the plan matches real dimensions. It's built for homeowners, renovators and
+            real-estate professionals who need to know whether the sofa will fit before it arrives.
+          </p>
+          <p class="muted">
+            This build is the white-label <strong>Freedom</strong> edition, powered by iScale.
+          </p>
+          <dl class="meta">
+            <div><dt>Platform</dt><dd>iPad</dd></div>
+            <div><dt>Language</dt><dd>Objective-C</dd></div>
+            <div><dt>Role</dt><dd>iOS Developer</dd></div>
+          </dl>
+        </div>
+        <div class="ipad" data-full="images/iscale-home.jpg" data-cap="Home: open saved plans, import, scan or build a room">
+          <img src="images/iscale-home.jpg" alt="iScale home screen with options to access saved files, import a floor plan, scan a floor plan, or build a room" loading="eager">
+        </div>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <div class="feature-shot ipad" data-full="images/iscale-set-scale.jpg" data-cap="Set Scale: the on-screen ruler lined up against a known length">
+            <img src="images/iscale-set-scale.jpg" alt="Floor plan of an apartment with a blue metric ruler overlaid to set the scale" loading="lazy">
+          </div>
+          <div>
+            <div class="num">01 — SET SCALE</div>
+            <h3>Turn any image into a plan at real scale</h3>
+            <p class="muted">
+              The core of the app. The user lines an on-screen ruler up against a known length, and from then on
+              the whole plan is measurable.
+            </p>
+            <ul>
+              <li><strong>Metric and imperial</strong> rulers, switchable between metres and feet at any time.</li>
+              <li><strong>Scale lock</strong> freezes the calibration so later pans and zooms can't change it by accident.</li>
+              <li><strong>Pinch to zoom and pan</strong> across large plans, with line widths and handles adjusting to the zoom level.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-shot ipad" data-full="images/iscale-furnish.jpg" data-cap="Furnish: scaled furniture with an on-canvas rotate handle">
+            <img src="images/iscale-furnish.jpg" alt="Apartment floor plan with a scaled armchair placed in the kitchen and a circular rotate control" loading="lazy">
+          </div>
+          <div>
+            <div class="num">02 — FURNISH</div>
+            <h3>Drop in furniture at real size</h3>
+            <p class="muted">
+              Furniture comes from a built-in library and is drawn at the plan's scale, so what fits on screen fits in the room.
+            </p>
+            <ul>
+              <li><strong>Drag to place, rotate with a handle,</strong> and drop on the trash can to delete.</li>
+              <li><strong>Lock</strong> placed pieces so they don't move while you work on the rest of the plan.</li>
+              <li><strong>Area measurement</strong> with a running total of the measured area in m².</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-shot ipad" data-full="images/iscale-annotate.jpg" data-cap="Draw: freehand notes on top of the plan">
+            <img src="images/iscale-annotate.jpg" alt="Floor plan with a hand-drawn red arrow pointing at an armchair" loading="lazy">
+          </div>
+          <div>
+            <div class="num">03 — DRAW &amp; ANNOTATE</div>
+            <h3>Mark up the plan like paper</h3>
+            <p class="muted">
+              A freehand drawing layer over the plan for notes, arrows and ideas, without touching the plan underneath.
+            </p>
+            <ul>
+              <li><strong>Pen, colour and eraser</strong> tools in a compact pop-up toolbar.</li>
+              <li><strong>Six-colour palette</strong> for telling apart notes from different people or rooms.</li>
+              <li><strong>Stroke width follows the zoom level,</strong> so lines stay crisp whether you're zoomed in or out.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-shot ipad" data-full="images/iscale-build-room.jpg" data-cap="Build a Room: start from exact dimensions">
+            <img src="images/iscale-build-room.jpg" alt="Empty room outline measuring 6.9 by 4.8 metres with the editing toolbar below" loading="lazy">
+          </div>
+          <div>
+            <div class="num">04 — BUILD, IMPORT &amp; SHARE</div>
+            <h3>Start from a photo, a PDF, or nothing at all</h3>
+            <p class="muted">
+              Plans can come from anywhere, and they're easy to keep and send on.
+            </p>
+            <ul>
+              <li><strong>Build a room</strong> from exact dimensions when there's no plan to start from.</li>
+              <li><strong>Import</strong> from the camera, the photo library or screenshots, or open a <strong>PDF</strong> straight into the app.</li>
+              <li><strong>Save</strong> named plans on the device and reopen them from <em>Saved files</em>.</li>
+              <li><strong>Share</strong> by email, as an exported PDF, or through the system share sheet.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 style="margin-top: 90px;">Screenshots</h3>
+      <p class="muted">Tap any screenshot to enlarge it.</p>
+      <div class="gallery">
+        <figure><img src="images/iscale-home.jpg" alt="Home screen" data-cap="Home" loading="lazy"><figcaption>Home</figcaption></figure>
+        <figure><img src="images/iscale-build-room.jpg" alt="Build a room" data-cap="Build a room" loading="lazy"><figcaption>Build a room</figcaption></figure>
+        <figure><img src="images/iscale-set-scale.jpg" alt="Set scale with ruler" data-cap="Set scale with the ruler" loading="lazy"><figcaption>Set scale</figcaption></figure>
+        <figure><img src="images/iscale-furnish.jpg" alt="Furnish and rotate" data-cap="Place and rotate furniture" loading="lazy"><figcaption>Furnish</figcaption></figure>
+        <figure><img src="images/iscale-draw-tools.jpg" alt="Drawing tools" data-cap="Pen, colour and eraser" loading="lazy"><figcaption>Draw tools</figcaption></figure>
+        <figure><img src="images/iscale-colors.jpg" alt="Colour palette" data-cap="Drawing colour palette" loading="lazy"><figcaption>Colours</figcaption></figure>
+        <figure><img src="images/iscale-annotate.jpg" alt="Annotated plan" data-cap="Annotating the plan" loading="lazy"><figcaption>Annotate</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="wrap">
+      <div class="eyebrow">Engineering</div>
+      <h2>Under the hood</h2>
+      <p class="muted" style="max-width: 62ch;">
+        iScale is a large Objective-C UIKit app. Most of the complexity is in the canvas: keeping the plan,
+        the scale, the furniture and the drawing layer in sync through every zoom, pan and rotation.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">✋</div>
+          <h3>Custom gesture canvas</h3>
+          <p>Pinch, pan and rotate gesture recognizers on a transformed canvas. Handles and line widths are scaled inversely so they stay usable at every zoom level.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📐</div>
+          <h3>Scale &amp; measurement</h3>
+          <p>A calibration step maps screen points to real-world units in metres or feet, which drives the ruler, distance and area measurements, and furniture sizes.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗂️</div>
+          <h3>Local persistence</h3>
+          <p>Plans are stored on the device with Core Data (through MagicalRecord), so saved work is available offline.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📄</div>
+          <h3>PDF in, PDF out</h3>
+          <p>Opens PDFs from other apps with Core Graphics PDF rendering, and exports finished plans as PDFs to share by email or the share sheet.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💳</div>
+          <h3>Subscriptions</h3>
+          <p>StoreKit in-app purchases for starter, monthly and yearly plans, with local notifications that remind users before a subscription expires.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Networking &amp; analytics</h3>
+          <p>AFNetworking for the account and plan back end, plus Facebook App Events for install and activation tracking.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 70px;">Bringing a 2016 codebase up to date</h3>
+      <p class="muted" style="max-width: 66ch;">
+        I recently brought iScale up to date with today's Xcode and iOS, without rewriting it:
+      </p>
+      <div class="timeline">
+        <div class="step">
+          <h3>Deployment target raised to iOS 15</h3>
+          <p>Moved the app and every CocoaPods dependency from deployment targets as old as iOS 4.3, and added a Podfile hook so the setting can't drift back.</p>
+        </div>
+        <div class="step">
+          <h3>Native Apple Silicon simulator builds</h3>
+          <p>Found that the linker crash came from prebuilt SDKs with device-only binaries. I removed or replaced them so the app builds natively for arm64 simulators.</p>
+        </div>
+        <div class="step">
+          <h3>Deprecated SDKs replaced</h3>
+          <p>Removed the discontinued Google Conversion Tracking SDK, upgraded Facebook SDK 4.2 and Bolts to the current FBSDKCoreKit, and limited the legacy PayPal SDK to device builds.</p>
+        </div>
+        <div class="step">
+          <h3>Fixed crashes on newer iOS</h3>
+          <p>Replaced private <code>_placeholderLabel</code> access, which newer iOS versions block with a crash, with the supported <code>attributedPlaceholder</code> API in every screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Have an iOS app to build, or one to rescue?</h2>
+      <p class="lead">I'm open to senior iOS roles and freelance projects. The quickest way to reach me is email.</p>
+      <div class="btns">
+        <!-- TODO: replace these placeholder links with your own -->
+        <a class="btn primary" href="mailto:you@example.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Haitham · Senior iOS Developer</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lightbox-img" alt="">
+    <div class="cap" id="lightbox-cap"></div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightbox-img');
+    const boxCap = document.getElementById('lightbox-cap');
+
+    function openBox(src, cap, alt) {
+      boxImg.src = src;
+      boxImg.alt = alt || cap || '';
+      boxCap.textContent = cap || '';
+      box.classList.add('open');
+    }
+    function closeBox() { box.classList.remove('open'); boxImg.src = ''; }
+
+    document.querySelectorAll('.ipad').forEach(el => {
+      el.addEventListener('click', () => {
+        const img = el.querySelector('img');
+        openBox(el.dataset.full || img.src, el.dataset.cap, img.alt);
+      });
+    });
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => openBox(img.src, img.dataset.cap, img.alt));
+    });
+    box.addEventListener('click', closeBox);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); });
+  </script>
+</body>
+</html>
