@@ -122,6 +122,28 @@
     .gallery img:hover { transform: translateY(-3px); border-color: #3a4152; }
     .gallery figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
 
+    /* More apps */
+    .app + .app { margin-top: 90px; padding-top: 90px; border-top: 1px solid var(--line); }
+    .app-head { display: flex; gap: 22px; align-items: center; margin-bottom: 18px; }
+    .app-icon { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--line); flex-shrink: 0; }
+    .app-head h3 { font-size: clamp(26px, 3vw, 32px); margin: 0; }
+    .app-head .muted { margin: 2px 0 0; font-size: 15px; }
+    .app-body { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .app-body ul { padding-left: 18px; margin: 12px 0 0; color: var(--muted); }
+    .app-body li { margin: 6px 0; }
+    .app-body li strong { color: var(--text); font-weight: 600; }
+    .app .meta { margin-top: 0; }
+    .app .btns { margin-top: 26px; }
+    .shots {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: 16px;
+      margin-top: 40px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory;
+    }
+    .shots img {
+      border-radius: 16px; border: 1px solid var(--line); width: 100%; height: auto;
+      cursor: zoom-in; scroll-snap-align: start; transition: transform .2s ease, border-color .2s ease;
+    }
+    .shots img:hover { transform: translateY(-3px); border-color: #3a4152; }
+
     /* Tech + highlights cards */
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
@@ -157,7 +179,8 @@
 
     @media (max-width: 880px) {
       nav ul { display: none; }
-      .about, .project-head, .feature { grid-template-columns: 1fr; gap: 36px; }
+      .about, .project-head, .feature, .app-body { grid-template-columns: 1fr; gap: 36px; }
+      .shots { grid-auto-columns: 62%; }
       .feature:nth-child(even) .feature-shot { order: 0; }
       .cards { grid-template-columns: 1fr; }
       .meta { grid-template-columns: 1fr 1fr; }
@@ -166,7 +189,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn, .gallery img { transition: none; }
+      .btn, .gallery img, .shots img { transition: none; }
     }
   </style>
 </head>
@@ -178,6 +201,7 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#apps">Apps</a></li>
         <li><a href="#tech">Engineering</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -357,6 +381,105 @@
     </div>
   </section>
 
+  <section id="apps">
+    <div class="wrap">
+      <div class="eyebrow">More apps</div>
+      <h2>Also on the App Store</h2>
+      <p class="muted" style="max-width: 62ch; margin-bottom: 60px;">
+        iPhone apps I've worked on that are live on the App Store today, used every day for shopping and for
+        managing phone lines and bills.
+      </p>
+
+      <article class="app">
+        <div class="app-head">
+          <img class="app-icon" src="images/zain-icon.png" alt="Zain KSA app icon" loading="lazy">
+          <div>
+            <h3>Zain KSA</h3>
+            <p class="muted">Zain Saudi Arabia's official app for its mobile, data and fiber customers</p>
+          </div>
+        </div>
+        <div class="app-body">
+          <div>
+            <p class="muted">
+              The main self-service app for Zain customers in Saudi Arabia. People use it to buy new lines,
+              pay bills, recharge, and manage every Zain line in their household from one place. It has more
+              than 270,000 ratings on the App Store, averaging 4.6 stars.
+            </p>
+            <ul>
+              <li><strong>Quick Pay:</strong> pay a bill or recharge any number without logging in.</li>
+              <li><strong>Lines management:</strong> voice, data and fiber lines in one account, with permissions for family and children's lines.</li>
+              <li><strong>Auto Pay:</strong> scheduled recharges and bill payments, plus Apple Pay and card checkout.</li>
+              <li><strong>Line dashboard:</strong> usage, subscriptions, bundles and fiber connection status.</li>
+              <li><strong>Account security:</strong> see and end active sessions on other devices.</li>
+            </ul>
+          </div>
+          <div>
+            <dl class="meta">
+              <div><dt>Platform</dt><dd>iPhone</dd></div>
+              <div><dt>Category</dt><dd>Utilities</dd></div>
+              <div><dt>Rating</dt><dd>4.6 ★</dd></div>
+              <div><dt>Languages</dt><dd>Arabic, English, Urdu</dd></div>
+              <div><dt>Since</dt><dd>2017</dd></div>
+              <div><dt>Role</dt><dd>iOS Developer</dd></div>
+            </dl>
+            <div class="btns">
+              <a class="btn primary" href="https://apps.apple.com/sa/app/zain-ksa/id1272141660" target="_blank" rel="noopener">View on the App Store</a>
+            </div>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="images/zain-1.jpg" alt="Zain KSA bill screen with Apple Pay and Pay Now buttons" data-cap="Zain KSA: pay a bill with Apple Pay" loading="lazy">
+          <img src="images/zain-2.jpg" alt="Zain KSA Quick Pay screen to pay or recharge a line without logging in" data-cap="Zain KSA: Quick Pay without logging in" loading="lazy">
+          <img src="images/zain-3.jpg" alt="Zain KSA home fiber dashboard showing uptime and data usage" data-cap="Zain KSA: fiber line dashboard" loading="lazy">
+          <img src="images/zain-4.jpg" alt="Zain KSA lines management screen listing primary, work and managed lines" data-cap="Zain KSA: manage every line in one place" loading="lazy">
+          <img src="images/zain-5.jpg" alt="Zain KSA recharge screen with preset amounts and Apple Pay" data-cap="Zain KSA: recharge your own or family lines" loading="lazy">
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="app-head">
+          <img class="app-icon" src="images/goodsmart-icon.png" alt="GoodsMart app icon" loading="lazy">
+          <div>
+            <h3>GoodsMart</h3>
+            <p class="muted">Overnight grocery and household delivery, straight to a box outside your door</p>
+          </div>
+        </div>
+        <div class="app-body">
+          <div>
+            <p class="muted">
+              GoodsMart delivers groceries and household goods overnight to a smart box installed outside the
+              customer's home, so orders arrive without anyone knocking. Customers order until midnight with no
+              minimum and get their delivery by 6 AM. It serves more than 600 residential compounds.
+            </p>
+            <ul>
+              <li><strong>Full catalogue:</strong> food and drinks, bakery, meat, personal care, pharmacy and pet supplies.</li>
+              <li><strong>Partner shops</strong> inside the app alongside GoodsMart's own range.</li>
+              <li><strong>Arabic and English</strong>, with layouts that work right-to-left as well as left-to-right.</li>
+            </ul>
+          </div>
+          <div>
+            <dl class="meta">
+              <div><dt>Platform</dt><dd>iPhone</dd></div>
+              <div><dt>Category</dt><dd>Food &amp; Drink</dd></div>
+              <div><dt>Languages</dt><dd>Arabic, English</dd></div>
+              <div><dt>Since</dt><dd>2014</dd></div>
+              <div><dt>Role</dt><dd>iOS Developer</dd></div>
+            </dl>
+            <div class="btns">
+              <a class="btn primary" href="https://apps.apple.com/sa/app/goodsmart/id905717961" target="_blank" rel="noopener">View on the App Store</a>
+            </div>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="images/goodsmart-1.jpg" alt="GoodsMart home screen next to the delivery box filled with groceries" data-cap="GoodsMart: shop everything you need" loading="lazy">
+          <img src="images/goodsmart-2.jpg" alt="GoodsMart category grid with water, dairy, fruit and cheese" data-cap="GoodsMart: groceries, pharmacy and pet supplies" loading="lazy">
+          <img src="images/goodsmart-3.jpg" alt="GoodsMart category list with no minimum order" data-cap="GoodsMart: no minimum order" loading="lazy">
+          <img src="images/goodsmart-4.jpg" alt="The GoodsMart delivery box installed outside a home" data-cap="GoodsMart: delivered to the box, no knock" loading="lazy">
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="tech">
     <div class="wrap">
       <div class="eyebrow">Engineering</div>
@@ -468,7 +591,7 @@
         openBox(el.dataset.full || img.src, el.dataset.cap, img.alt);
       });
     });
-    document.querySelectorAll('.gallery img').forEach(img => {
+    document.querySelectorAll('.gallery img, .shots img').forEach(img => {
       img.addEventListener('click', () => openBox(img.src, img.dataset.cap, img.alt));
     });
     box.addEventListener('click', closeBox);
